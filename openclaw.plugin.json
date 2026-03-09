@@ -3,7 +3,7 @@
   "uiHints": {
     "contextThreshold": {
       "label": "Context Threshold",
-      "help": "Fraction of context window that triggers compaction (0.0–1.0)"
+      "help": "Fraction of context window that triggers compaction (0.0\u20131.0)"
     },
     "incrementalMaxDepth": {
       "label": "Incremental Max Depth",
@@ -56,6 +56,14 @@
       "largeFileThresholdTokens": {
         "type": "integer",
         "minimum": 1000
+      },
+      "summaryModel": {
+        "type": "string",
+        "description": "Override model for LCM summarization (e.g. anthropic/claude-sonnet-4-6). Defaults to session model."
+      },
+      "summaryProvider": {
+        "type": "string",
+        "description": "Override provider for summarization (only needed if summaryModel has no provider/ prefix)."
       }
     }
   }

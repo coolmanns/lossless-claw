@@ -243,12 +243,49 @@ Add a `lossless-claw` entry under `plugins.entries` in your OpenClaw config:
   "plugins": {
     "entries": {
       "lossless-claw": {
-        "enabled": true
+        "enabled": true,
+        "config": {
+          "summaryModel": "anthropic/claude-sonnet-4-6"
+        }
       }
     }
   }
 }
 ```
+
+#### Summary model override
+
+By default, LCM uses the session's active model for summarization. This means if your agent runs on Opus, every compaction summary is an Opus call — which adds up fast (20+ summaries per long session).
+
+Set `summaryModel` to use a cheaper/faster model for summaries while keeping your main agent on a more capable model:
+
+```json
+{
+  "plugins": {
+    "entries": {
+      "lossless-claw": {
+        "config": {
+          "summaryModel": "anthropic/claude-sonnet-4-6"
+        }
+      }
+    }
+  }
+}
+```
+
+The value accepts `provider/model` format (e.g. `anthropic/claude-sonnet-4-6`, `openai/gpt-4o`). If you omit the provider prefix, set `summaryProvider` separately.
+
+**Config options:**
+
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| `summaryModel` | string | *(session model)* | Model for summarization. Accepts `provider/model` format. |
+| `summaryProvider` | string | *(auto)* | Provider override. Only needed if `summaryModel` doesn't include a provider prefix. |
+
+**Precedence (highest to lowest):**
+1. Environment variable (`LCM_SUMMARY_MODEL`)
+2. Plugin config (`summaryModel`)
+3. Session model (default — whatever model the agent is running on)
 
 ### Environment variables
 

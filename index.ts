@@ -789,7 +789,7 @@ function createLcmDependencies(api: OpenClawPluginApi): LcmDependencies {
       }
     },
     resolveModel: (modelRef, providerHint) => {
-      const raw = (modelRef ?? envSnapshot.lcmSummaryModel).trim();
+      const raw = (modelRef ?? config.summaryModel ?? envSnapshot.lcmSummaryModel).trim();
       if (!raw) {
         throw new Error("No model configured for LCM summarization.");
       }
@@ -803,6 +803,7 @@ function createLcmDependencies(api: OpenClawPluginApi): LcmDependencies {
       }
 
       const provider = (
+        config.summaryProvider ||
         envSnapshot.lcmSummaryProvider ||
         providerHint?.trim() ||
         envSnapshot.openclawProvider ||

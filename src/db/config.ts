@@ -24,6 +24,10 @@ export type LcmConfig = {
   timezone: string;
   /** When true, retroactively delete HEARTBEAT_OK turn cycles from LCM storage. */
   pruneHeartbeatOk: boolean;
+  /** Override model for LCM summarization (e.g. "anthropic/claude-sonnet-4-6"). */
+  summaryModel: string;
+  /** Override provider for LCM summarization (only needed if summaryModel has no provider/ prefix). */
+  summaryProvider: string;
 };
 
 /** Safely coerce an unknown value to a finite number, or return undefined. */
@@ -123,5 +127,9 @@ export function resolveLcmConfig(
       env.LCM_PRUNE_HEARTBEAT_OK !== undefined
         ? env.LCM_PRUNE_HEARTBEAT_OK === "true"
         : toBool(pc.pruneHeartbeatOk) ?? false,
+    summaryModel:
+      env.LCM_SUMMARY_MODEL?.trim() ?? toStr(pc.summaryModel) ?? toStr(pc.model) ?? "",
+    summaryProvider:
+      env.LCM_SUMMARY_PROVIDER?.trim() ?? toStr(pc.summaryProvider) ?? "",
   };
 }
